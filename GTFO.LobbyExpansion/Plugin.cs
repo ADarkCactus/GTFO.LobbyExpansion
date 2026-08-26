@@ -154,7 +154,7 @@ public class Plugin : BasePlugin
                 if (!patch.ShouldApply())
                 {
                     L.Verbose($"Skipping initialization of {patchName} since the patch deemed it shouldn't be applied.");
-                    return;
+                    continue; // Don't skip other patches on the list using return;
                 }
 
                 L.Info($"Applying mod compatibility patch {patchName}.");
@@ -164,7 +164,7 @@ public class Plugin : BasePlugin
             {
                 L.Fatal($"An error occurred while applying mod compatibility patch {patchName}:");
                 L.Fatal(e);
-                return;
+                continue; //previously skip others on the list
             }
         }
 
